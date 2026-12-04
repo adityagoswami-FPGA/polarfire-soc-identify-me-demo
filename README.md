@@ -151,3 +151,23 @@ Preparation results on December 4, 2026: **55 checks passed**, Libero project cr
 Related Microchip article: [How to Use Identify ME Debugger to Capture FPGA Signals With and Without Custom Triggers in Libero SoC](https://support.microchip.com/s/article/How-to-Use-Identify-ME-Debugger-to-Capture-FPGA-Signals-With-and-Without-Custom-Triggers-in-Libero-SoC).
 
 The procedures here describe this project's saved configuration and debugger commands, not every attachment or example in the linked article. No open-source license has been assigned. Vendor tools and generated IP are not redistributed; this personal demo is not an official vendor endorsement.
+
+## Figures from the Published Article
+
+The following original technical screenshots are cropped from the published article PDF supplied for this repository. Cropping removes the Salesforce print-page chrome and local workstation-path bars. The screenshots are not new test runs.
+
+**Identify Instrumentor signal role selection:**
+
+![Original Identify Instrumentor menu for selecting Sample Clock, Sample Only, or Sample and Trigger](figures/identify-sample-signal-menu.jpg)
+
+**Choose a custom trigger on the enabled `enable` probe:**
+
+![Original Identify Debugger Watchpoints menu showing Custom trigger](figures/identify-custom-trigger-menu.jpg)
+
+![Original Identify Debugger trigger dialog with Edge Sensitive selected and values 1'b0 to 1'b1](figures/identify-enable-trigger-dialog.jpg)
+
+**Waveform shown after the article's enable-edge trigger procedure:**
+
+![Original waveform viewer screenshot associated with the custom-trigger procedure in the article](figures/identify-enable-trigger-waveform.jpg)
+
+This last image is the article's waveform screenshot, not a bundled VCD from the custom-trigger run. The separately checked-in `captures/no-trigger/IICE.vcd` is the surviving **no-trigger** acquisition. See [`figures/README.md`](figures/README.md) for the source and evidence boundary.
