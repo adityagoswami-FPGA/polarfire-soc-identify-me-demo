@@ -1,0 +1,13 @@
+# HARDWARE CAPTURE: run explicitly in the connected Identify Debugger only.
+# This changes the runtime trigger, not the RTL or programmed probe capability.
+set repo [file dirname [file dirname [file normalize [info script]]]]
+set directory [file join $repo build captures]
+file mkdir $directory
+set stamp "[clock format [clock seconds] -format %Y%m%d_%H%M%S]_[clock clicks]"
+iice current {IICE}
+iice sampler -iice {IICE} -triggertime middle
+iice sampler -iice {IICE} -samplemode normal
+iice sampler -iice {IICE} -group 0
+watch enable -language verilog {enable} {1'b0} {1'b1}
+run -iice {IICE}
+write vcd [file join $directory enable_rise_${stamp}.vcd] -iice IICE -gtkwave

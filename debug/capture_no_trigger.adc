@@ -1,0 +1,13 @@
+# HARDWARE CAPTURE: run explicitly in the connected Identify Debugger only.
+# Disable any additional runtime conditions if you added them separately.
+set repo [file dirname [file dirname [file normalize [info script]]]]
+set directory [file join $repo build captures]
+file mkdir $directory
+set stamp "[clock format [clock seconds] -format %Y%m%d_%H%M%S]_[clock clicks]"
+iice current {IICE}
+iice sampler -iice {IICE} -triggertime middle
+iice sampler -iice {IICE} -samplemode normal
+iice sampler -iice {IICE} -group 0
+watch disable {enable}
+run -iice {IICE}
+write vcd [file join $directory no_trigger_${stamp}.vcd] -iice IICE -gtkwave
